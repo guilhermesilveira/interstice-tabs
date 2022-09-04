@@ -1,0 +1,28 @@
+{
+  "name": "Interstice Tabs",
+  "description": "Take a break. After 24 hours not being utilized, unused tabs are redirected to random artists.",
+  "version": "0.1",
+  "manifest_version": 3,
+  "author": "Guilherme Silveira",
+  "homepage_url": "https://www.guilhermesilveira.org/main/interstice",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "tabs", "idle"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "/images/paint16.png",
+      "32": "/images/paint32.png",
+      "64": "/images/paint64.png",
+      "128": "/images/paint128.png"
+    }
+  },
+  "icons": {
+    "16": "/images/paint16.png",
+    "32": "/images/paint32.png",
+    "64": "/images/paint64.png",
+    "128": "/images/paint128.png"
+},
+  "options_page": "options.html"
+}
