@@ -129,7 +129,7 @@ async function activeChanged(activeInfo) {
 
 chrome.runtime.onInstalled.addListener(() => {
   console.log("onInstalled");
-  const timeout = 24 * 60;
+  const timeout = 10 * 60;
   chrome.storage.sync.set({ timeout });
   console.log("Installed with timeout " + timeout);
   setup();

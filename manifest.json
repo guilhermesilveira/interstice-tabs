@@ -1,7 +1,7 @@
 {
   "name": "Interstice Tabs",
-  "description": "Take a break. After 24 hours not being utilized, unused tabs are redirected to random artists.",
-  "version": "0.1",
+  "description": "Take a break. After 10 hours in front of the browser not using a tab, that tab is redirected to random artists.",
+  "version": "0.1.1",
   "manifest_version": 3,
   "author": "Guilherme Silveira",
   "homepage_url": "https://www.guilhermesilveira.org/main/interstice",
