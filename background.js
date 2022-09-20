@@ -1,4 +1,4 @@
-const DELTA_CHECK = 15;
+const DELTA_CHECK = 5;
 
 async function getTimeout() {
   const r = await chrome.storage.sync.get("timeout");
@@ -21,10 +21,16 @@ class Tabs {
     this.status = "active";
   }
 
+  async saveTabs() {
+    chrome.storage.local.set({ tabs : this.tabs });
+    console.log("saved tabs");
+  }
+
   // notifies of a tab being activated
   activated(windowId, tabId) {
     // console.log("activating " + tabId);
     this.findWindow(windowId)[tabId] = -1;
+    this.saveTabs();
   }
 
   // finds a window in my windows
@@ -56,26 +62,24 @@ class Tabs {
     for(const w in this.tabs) {
       // if the window does not exist, remove
       if(!currentWindows.has(w)) {
-        // console.log("removing window " + w);
         delete this.tabs[w];
         continue;
       }
       // if the tab does not exist, remove
       for(const tab in this.tabs[w]) {
         if(!currentTabs.has(tab)) {
-          // console.log("removing tab " + tab);
           delete this.tabs[w][tab];
         }
       }
     }
 
-    // TODO test if string conversion is also happenning
     this.intersticed = getIntersection(this.intersticed, currentTabs);
     // console.log("Intersticed: ", this.intersticed, currentTabs);
 
     for(const tab of tabs) {
       if(this.intersticed.has("" + tab.id)) {
         // console.log("already intesrticed " + tab.id);
+        // TODO: if already intersticed but you do something, should remove from list of intersticed
         continue;
       }
 
@@ -116,8 +120,9 @@ class Tabs {
         }
       }
     }
-    console.log("Pos-state: " + this.state);
+    console.log("Browser state is " + this.state);
     console.log(this.tabs);
+    this.saveTabs();
   }
 }
 
@@ -159,7 +164,6 @@ function setup() {
 }
 
 chrome.runtime.onStartup.addListener(() => {
-  // console.log("onStartup");
   setup();
 });
 
@@ -170,7 +174,6 @@ async function checkTabs() {
 }
 
 async function getAllTabs() {
-  // console.log("getAllTabs");
   const queryOptions = { };
   const tabs = await chrome.tabs.query(queryOptions);
   return tabs;
@@ -178,7 +181,6 @@ async function getAllTabs() {
 
 async function getCurrentTab() {
   let queryOptions = { active: true, lastFocusedWindow: true };
-  // `tab` will either be a `tabs.Tab` instance or `undefined`.
   let [tab] = await chrome.tabs.query(queryOptions);
   return tab;
 }
